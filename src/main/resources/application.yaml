@@ -1,0 +1,32 @@
+server:
+  port: 8085   
+  servlet:
+    context-path: /authservice
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/personalhubmgmt?allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+security:
+  jwt:
+    secret: 4Dg8b9n6G1JQZJX2t2lP3d0fKc9v6d8xq0Lk5m3v2wA=
+    expiration-ms: 900000
+    refresh-expiration-ms: 604800000
+
+logging:
+  level:
+    root: INFO
+    com.jram.auth_service: INFO
+  file:
+    name: logs/auth-service.log
