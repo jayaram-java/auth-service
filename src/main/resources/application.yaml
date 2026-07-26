@@ -30,3 +30,40 @@ logging:
     com.jram.auth_service: INFO
   file:
     name: logs/auth-service.log
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Authentication Service
+    version: ${APP_VERSION:0.0.1-SNAPSHOT}
+
+app:
+  security:
+    actuator-open: true
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+  prometheus:
+    metrics:
+      export:
+        enabled: true
